@@ -1,28 +1,23 @@
-on:
+'on':
 push:
-branches:
-- main
+branches: [main]
 workflow_dispatch:
 
 jobs:
 build:
 runs-on: ubuntu-latest
 steps:
-- name: Checkout
-uses: actions/checkout@v4
+- uses: actions/checkout@v4
 
-  - name: Setup Java
-    uses: actions/setup-java@v4
+  - uses: actions/setup-java@v4
     with:
       distribution: temurin
       java-version: '21'
       cache: maven
 
-  - name: Build
-    run: mvn clean package
+  - run: mvn clean package
 
-  - name: Upload JAR
-    uses: actions/upload-artifact@v4
+  - uses: actions/upload-artifact@v4
     with:
       name: Oddawanie-JAR
       path: target/*.jar
